@@ -98,7 +98,7 @@ const q = (s) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
 // ---------------------------------------------------------------- Camere
 const ROOMS = [
   {
-    id: 'viola', guests: 2, img: 'camera-viola.jpg',
+    id: 'viola', color: '#6f3f8c', guests: 2, img: 'camera-viola.jpg',
     it: {
       name: 'Camera Viola',
       lead: 'La camera per due: raccolta, luminosa e tranquilla, con il bagno privato.',
@@ -111,7 +111,7 @@ const ROOMS = [
     },
   },
   {
-    id: 'verde', guests: 3, img: 'camera-verde.jpg',
+    id: 'verde', color: '#2c7a5e', guests: 3, img: 'camera-verde.jpg',
     it: {
       name: 'Camera Verde',
       lead: "Spazio per tre, con il bagno privato e la campagna tutt'intorno.",
@@ -124,7 +124,7 @@ const ROOMS = [
     },
   },
   {
-    id: 'classica', guests: 4, img: 'camera-classica.jpg',
+    id: 'classica', color: '#b0343f', guests: 4, img: 'camera-classica.jpg',
     it: {
       name: 'Camera Classica',
       lead: 'La più grande: fino a quattro ospiti, con il bagno privato.',
@@ -145,7 +145,7 @@ const R = {
     amen: (n) => [`Fino a ${n} ospiti`, 'Bagno privato', 'Colazione inclusa', 'Aria condizionata', 'Wi-Fi gratuito', 'Parcheggio', 'Piscina e giardino', 'Animali su accordo'],
     from: 'da', night: '/ notte', arr: 'Arrivo', arrV: '12:00 – 20:00', dep: 'Partenza', depV: 'entro le 10:30', bfk: 'Colazione', bfkV: 'inclusa, con dolci fatti in casa',
     dates: 'Vedi le date libere', bookK: 'Prenota direttamente · nessuna commissione', bookH: (n) => `Le date libere della <em>${n}</em>`,
-    others: 'Le altre camere', see: 'Vedi la camera →',
+    others: 'Le altre camere', see: 'Vedi la camera', assure: 'Nessuna commissione · conferma subito via email',
     title: (n) => `${n} · B&amp;B L'Amicizia, Montefiascone`,
     desc: (n, g) => `${n} al B&amp;B L'Amicizia di Montefiascone: fino a ${g} ospiti, bagno privato, colazione inclusa, piscina. Vedi le date libere e prenota direttamente.`,
   },
@@ -155,7 +155,7 @@ const R = {
     amen: (n) => [`Up to ${n} guests`, 'Private bathroom', 'Breakfast included', 'Air conditioning', 'Free Wi-Fi', 'Parking', 'Pool and garden', 'Pets on request'],
     from: 'from', night: '/ night', arr: 'Check-in', arrV: '12:00 – 20:00', dep: 'Check-out', depV: 'by 10:30', bfk: 'Breakfast', bfkV: 'included, with homemade cakes',
     dates: 'See available dates', bookK: 'Book direct · no booking fees', bookH: (n) => `Available dates for the <em>${n}</em>`,
-    others: 'Our other rooms', see: 'See the room →',
+    others: 'Our other rooms', see: 'See the room', assure: 'No booking fees · instant email confirmation',
     title: (n) => `${n} · B&amp;B L'Amicizia, Montefiascone`,
     desc: (n, g) => `${n} at B&amp;B L'Amicizia in Montefiascone, Italy: up to ${g} guests, private bathroom, breakfast included, pool. Check availability and book direct.`,
   },
@@ -166,10 +166,10 @@ function roomPage(lang, r) {
   const [first, ...rest] = c.name.split(' ');
   const h1 = lang === 'it' ? `${first} <em>${rest.join(' ')}</em>` : `<em>${first}</em> ${rest.join(' ')}`;
   const others = ROOMS.filter((o) => o.id !== r.id);
-  const body = `<section class="page-head">
+  const body = `<div class="room-page" style="--rc:${r.color}">
+<section class="page-head">
   <div class="wrap">
     <a class="crumb" href="${b}/#camere">${t.all}</a>
-    <p class="mono kicker">${t.kicker(r.guests)}</p>
     <h1>${h1}</h1>
     <p class="lead">${c.lead}</p>
   </div>
@@ -198,6 +198,7 @@ function roomPage(lang, r) {
           <div><dt>${t.bfk}</dt><dd>${t.bfkV}</dd></div>
         </dl>
         <a class="btn btn-terra full" href="#prenota">${t.dates}</a>
+        <p class="room-assure">${t.assure}</p>
       </aside>
     </div>
   </div>
@@ -215,16 +216,16 @@ function roomPage(lang, r) {
 
 <section class="other-rooms">
   <div class="wrap">
-    <div class="sec-head"><p class="mono kicker">${t.others}</p></div>
-    <div class="room-grid">
-      ${others.map((o, i) => `<a class="polaroid ${i ? 'tilt-r' : 'tilt-l'}" href="${b}/camera-${o.id}">
-        <span class="tape"></span>
-        <img src="/img/${o.img}" alt="${o[lang].name}" loading="lazy">
-        <div class="cap"><h3>${o[lang].name}</h3><p class="mono">${t.upTo(o.guests)}</p><span class="link mono">${t.see}</span></div>
+    <h2>${t.others}</h2>
+    <div class="mini-grid">
+      ${others.map((o) => `<a class="room-mini" style="--rc:${o.color}" href="${b}/camera-${o.id}">
+        <img src="/img/${o.img}" alt="" loading="lazy">
+        <div><h3>${o[lang].name}</h3><p>${t.upTo(o.guests)}</p><span class="link">${t.see}</span></div>
       </a>`).join('\n      ')}
     </div>
   </div>
-</section>`;
+</section>
+</div></section>`;
   const path = `/camera-${r.id}`;
   write(lang, path, page({ lang, path, title: t.title(c.name), desc: t.desc(c.name, r.guests), cur: 'camere', body, scripts: ['booking'] }));
 }

@@ -420,3 +420,21 @@ a.polaroid:hover{transform:rotate(0) translateY(-4px)}
 @media(max-width:600px){
   .reviews,.notes{grid-template-columns:1fr}
 }
+
+/* Pagina camera: il colore della parete guida il nome, la foto e le altre camere */
+.room-page h1 em{color:var(--rc)}
+.room-page .room-hero .main{box-shadow:-16px 16px 0 var(--rc)}
+.room-assure{margin-top:14px;font-size:14px;color:var(--ink-2);text-align:center}
+.other-rooms h2{font-size:clamp(28px,3vw,36px);margin-bottom:44px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px;max-width:860px}
+.room-mini{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.room-mini img{width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:-10px 10px 0 var(--rc);transition:box-shadow .25s}
+.room-mini h3{font-size:28px;color:var(--rc)}
+.room-mini p{margin:6px 0 12px;color:var(--ink-2);font-size:15px}
+.room-mini:hover img{box-shadow:-5px 5px 0 var(--rc)}
+@media(max-width:900px){
+  .room-page .room-hero .main{box-shadow:-10px 10px 0 var(--rc)}
+  .mini-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.room-mini{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.room-mini img{transition:none}}
