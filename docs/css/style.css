@@ -357,3 +357,10 @@ a.polaroid:hover{transform:rotate(0) translateY(-4px)}
 .lang:hover{color:var(--terra);border-color:var(--terra)}
 @media (max-width:960px){.lang{margin-left:auto}.burger{margin-left:6px}}
 .brand span{white-space:nowrap}
+
+/* Rassicurazioni vicino alle chiamate all'azione */
+.assure{margin-top:14px;font-size:13px;color:var(--olive);letter-spacing:.02em}
+.assure-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-family:var(--mono);font-size:14px;color:var(--ink-2)}
+.assure-list li::before{content:"✓ ";color:var(--olive);font-weight:700}
+.after-proof{margin-top:40px;text-align:center}
+.consent-reset{margin-top:6px}

@@ -394,81 +394,100 @@ function condizioni(lang) {
   }));
 }
 
-// ---------------------------------------------------------------- Privacy (BOZZA)
+// ---------------------------------------------------------------- Privacy
+// Restano da compilare (evidenziati in giallo): titolare, email, conferma dei tempi di conservazione.
 function privacy(lang) {
   const it = lang === 'it';
   const body = it
     ? `<section class="page-head"><div class="wrap">
-  <p class="mono kicker">Informativa ai sensi del Regolamento UE 2016/679 (GDPR)</p>
+  <p class="mono kicker">Informativa ai sensi degli artt. 13–14 del Regolamento UE 2016/679 (GDPR)</p>
   <h1>Privacy <em>e cookie</em></h1>
+  <p class="lead">In breve: usiamo i vostri dati solo per gestire la prenotazione. Niente pubblicità, niente statistiche, niente cookie di profilazione.</p>
 </div></section>
 <section><div class="wrap prose">
-  <p>${T('BOZZA: testo da far verificare a un consulente prima della pubblicazione.')}</p>
   <h2>Titolare del trattamento</h2>
-  <p>${T('Nome e cognome / ragione sociale, codice fiscale o P.IVA')} · B&amp;B L'Amicizia, Via Cassia Vecchia 100, 01027 Montefiascone (VT) · email ${T('da inserire')} · telefono 328 871 2971.</p>
+  <p>${T('Nome e cognome della titolare, codice fiscale o P.IVA')} · B&amp;B L'Amicizia, Via Cassia Vecchia 100, 01027 Montefiascone (VT) · email ${T('da inserire')} · telefono 328 871 2971.</p>
   <h2>Quali dati raccogliamo</h2>
   <ul>
-    <li><b>Prenotazione dal sito:</b> nome e cognome, email, telefono, date del soggiorno, numero di ospiti e le eventuali note che scrivete.</li>
+    <li><b>Prenotazione dal sito:</b> nome e cognome, email, telefono, date del soggiorno, numero di ospiti e le eventuali note che scrivete. Sono necessari per prenotare: senza, non possiamo confermare il soggiorno.</li>
     <li><b>Pagamento:</b> avviene sulla pagina sicura di Stripe. Noi <b>non riceviamo e non conserviamo</b> i dati della carta; Stripe ci comunica solo l'esito e l'importo.</li>
-    <li><b>Contatto su WhatsApp:</b> se ci scrivete, i dati sono trattati anche da WhatsApp secondo la sua informativa.</li>
+    <li><b>Contatto su WhatsApp o per telefono:</b> se ci scrivete, usiamo i dati che ci date per rispondervi. WhatsApp li tratta anche secondo la sua informativa.</li>
+    <li><b>Dati tecnici:</b> per proteggere il modulo di prenotazione da abusi conserviamo, per poche ore, un codice cifrato (non l'indirizzo IP in chiaro) che conta le richieste ricevute.</li>
+    <li><b>All'arrivo:</b> la legge ci obbliga a registrare gli ospiti con un documento d'identità. Succede di persona, non su questo sito.</li>
   </ul>
   <h2>Perché e su quale base</h2>
   <ul>
-    <li>Gestire la prenotazione, il pagamento e il soggiorno, e inviarvi la conferma: esecuzione del contratto (art. 6.1.b GDPR).</li>
-    <li>Adempiere agli obblighi di legge, fiscali e di pubblica sicurezza (comunicazione degli alloggiati): obbligo legale (art. 6.1.c GDPR).</li>
+    <li>Gestire la prenotazione, il pagamento e il soggiorno e inviarvi la conferma: esecuzione del contratto (art. 6.1.b GDPR).</li>
+    <li>Adempiere agli obblighi di legge, fiscali e di pubblica sicurezza (comunicazione degli alloggiati alla Questura): obbligo legale (art. 6.1.c GDPR).</li>
+    <li>Proteggere il sito da usi abusivi: legittimo interesse (art. 6.1.f GDPR).</li>
+    <li>Mostrare la mappa di Google: il vostro consenso, che potete revocare quando volete (art. 6.1.a GDPR).</li>
   </ul>
-  <p>Non usiamo i vostri dati per pubblicità e non li vendiamo a nessuno.</p>
+  <p>Non usiamo i vostri dati per pubblicità o newsletter e non li vendiamo a nessuno.</p>
   <h2>Per quanto tempo</h2>
-  <p>${T('Da definire: ad es. i dati della prenotazione per il tempo necessario al soggiorno e poi per i periodi richiesti dalla normativa fiscale (fino a 10 anni per i documenti contabili).')}</p>
+  <p>${T('Da confermare con la titolare:')} i dati della prenotazione restano nell'archivio per il tempo necessario al soggiorno e agli adempimenti fiscali e contabili (fino a 10 anni). Le richieste fatte su WhatsApp o per telefono si conservano il tempo di rispondervi. Il codice anti-abuso si cancella da solo dopo poche ore.</p>
   <h2>Chi tratta i dati per nostro conto</h2>
   <ul>
     <li><b>Netlify</b>: ospita il sito e l'archivio delle prenotazioni.</li>
     <li><b>Stripe</b>: gestisce i pagamenti.</li>
     <li><b>Resend</b>: invia le email di conferma.</li>
-    <li><b>Google</b>: fornisce la mappa (solo se scegliete di mostrarla) e le recensioni pubblicate su Google.</li>
+    <li><b>Google</b>: fornisce la mappa (solo se scegliete di mostrarla) e le recensioni pubblicate su Google. Le recensioni sono già pubbliche: ne mostriamo il testo e il nome di chi le ha scritte, senza foto.</li>
   </ul>
-  <p>Alcuni di questi fornitori hanno sede negli Stati Uniti: il trasferimento avviene con le garanzie previste dal GDPR (EU-US Data Privacy Framework o clausole contrattuali standard).</p>
-  <h2>Cookie</h2>
-  <p>Questo sito <b>non usa cookie di profilazione né di statistica</b>. Usa solo una memoria tecnica del browser per completare la prenotazione e, se lo chiedete, per ricordare che avete accettato di vedere la mappa.</p>
-  <p>La <b>mappa di Google</b> nella pagina Dintorni si carica solo dopo che premete "Mostra la mappa": da quel momento Google può impostare i propri cookie. Durante il pagamento, Stripe usa cookie tecnici necessari per la sicurezza della transazione.</p>
+  <p>Alcuni di questi fornitori hanno sede negli Stati Uniti: il trasferimento avviene con le garanzie previste dal GDPR (EU-US Data Privacy Framework o clausole contrattuali standard). I dati non sono diffusi.</p>
+  <h2>Cookie e memoria del browser</h2>
+  <p>Questo sito <b>non usa cookie di profilazione né di statistica</b>, quindi non serve alcun banner. Usa solo due memorie tecniche del browser:</p>
+  <ul>
+    <li>durante la prenotazione, il numero della vostra richiesta, per riprenderla se tornate indietro dal pagamento (si cancella chiudendo la scheda);</li>
+    <li>solo se lo chiedete, il consenso a vedere la mappa.</li>
+  </ul>
+  <p>La <b>mappa di Google</b> nella pagina Dintorni si carica solo dopo che premete "Mostra la mappa": da quel momento Google può impostare i propri cookie e ricevere il vostro indirizzo IP. Durante il pagamento, Stripe usa cookie tecnici necessari alla sicurezza della transazione.</p>
+  <p><button type="button" class="btn btn-ghost small consent-reset" data-map-reset data-done="Consenso revocato">Revoca il consenso alla mappa</button></p>
   <h2>I vostri diritti</h2>
-  <p>Potete chiedere in ogni momento di accedere ai vostri dati, correggerli, cancellarli o limitarne l'uso, e opporvi al trattamento (artt. 15–22 GDPR), scrivendo ai contatti sopra. Potete anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+  <p>Potete chiedere in ogni momento di accedere ai vostri dati, correggerli, cancellarli, limitarne l'uso o riceverli in un formato leggibile, e opporvi al trattamento (artt. 15–22 GDPR), scrivendo ai contatti sopra: rispondiamo entro un mese. Potete anche presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
 </div></section>`
     : `<section class="page-head"><div class="wrap">
-  <p class="mono kicker">Privacy notice under EU Regulation 2016/679 (GDPR)</p>
+  <p class="mono kicker">Privacy notice under Arts. 13–14 of EU Regulation 2016/679 (GDPR)</p>
   <h1>Privacy <em>&amp; cookies</em></h1>
+  <p class="lead">In short: we use your data only to manage your booking. No advertising, no analytics, no profiling cookies.</p>
 </div></section>
 <section><div class="wrap prose">
-  <p>${T('DRAFT: to be reviewed by an adviser before publication.')}</p>
   <h2>Data controller</h2>
-  <p>${T('Full name / company name, tax code or VAT number')} · B&amp;B L'Amicizia, Via Cassia Vecchia 100, 01027 Montefiascone (VT), Italy · email ${T('to be added')} · phone +39 328 871 2971.</p>
+  <p>${T('Full name of the owner, tax code or VAT number')} · B&amp;B L'Amicizia, Via Cassia Vecchia 100, 01027 Montefiascone (VT), Italy · email ${T('to be added')} · phone +39 328 871 2971.</p>
   <h2>What data we collect</h2>
   <ul>
-    <li><b>Bookings on this website:</b> full name, email, phone number, dates of stay, number of guests and any notes you write.</li>
+    <li><b>Bookings on this website:</b> full name, email, phone number, dates of stay, number of guests and any notes you write. We need them to book: without them we cannot confirm your stay.</li>
     <li><b>Payment:</b> handled on Stripe's secure page. We <b>never receive or store</b> your card details; Stripe only tells us the outcome and the amount.</li>
-    <li><b>WhatsApp:</b> if you message us, your data is also processed by WhatsApp under its own privacy policy.</li>
+    <li><b>WhatsApp or phone:</b> if you contact us, we use the details you give us to reply. WhatsApp also processes them under its own privacy policy.</li>
+    <li><b>Technical data:</b> to protect the booking form from abuse we keep, for a few hours, an encrypted code (not your IP address in clear) that counts the requests received.</li>
+    <li><b>On arrival:</b> Italian law requires us to register guests with an ID document. This happens in person, not on this website.</li>
   </ul>
   <h2>Why, and on what legal basis</h2>
   <ul>
     <li>To manage your booking, payment and stay, and to send you the confirmation: performance of a contract (Art. 6(1)(b) GDPR).</li>
-    <li>To meet legal, tax and public-safety obligations (Italian guest registration): legal obligation (Art. 6(1)(c) GDPR).</li>
+    <li>To meet legal, tax and public-safety obligations (reporting guests to the police): legal obligation (Art. 6(1)(c) GDPR).</li>
+    <li>To protect the website from abuse: legitimate interest (Art. 6(1)(f) GDPR).</li>
+    <li>To show the Google map: your consent, which you can withdraw at any time (Art. 6(1)(a) GDPR).</li>
   </ul>
-  <p>We do not use your data for advertising and we never sell it.</p>
+  <p>We do not use your data for advertising or newsletters and we never sell it.</p>
   <h2>How long we keep it</h2>
-  <p>${T('To be defined: e.g. booking data for as long as needed for the stay, then for the periods required by tax law (up to 10 years for accounting records).')}</p>
+  <p>${T('To be confirmed with the owner:')} booking data stays in our records for as long as needed for the stay and for tax and accounting duties (up to 10 years). Requests made by WhatsApp or phone are kept only as long as needed to reply. The anti-abuse code deletes itself after a few hours.</p>
   <h2>Who processes data on our behalf</h2>
   <ul>
     <li><b>Netlify</b>: hosts the website and the booking records.</li>
     <li><b>Stripe</b>: processes payments.</li>
     <li><b>Resend</b>: sends confirmation emails.</li>
-    <li><b>Google</b>: provides the map (only if you choose to show it) and the reviews published on Google.</li>
+    <li><b>Google</b>: provides the map (only if you choose to show it) and the reviews published on Google. Reviews are already public: we show the text and the reviewer's name, without photos.</li>
   </ul>
-  <p>Some of these providers are based in the United States: transfers rely on the safeguards provided by the GDPR (EU-US Data Privacy Framework or standard contractual clauses).</p>
-  <h2>Cookies</h2>
-  <p>This website <b>uses no profiling or analytics cookies</b>. It only uses technical browser storage to complete your booking and, if you ask, to remember that you agreed to show the map.</p>
-  <p>The <b>Google map</b> on the Getting here page loads only after you press "Show the map": from then on Google may set its own cookies. During payment, Stripe uses technical cookies needed to keep the transaction secure.</p>
+  <p>Some of these providers are based in the United States: transfers rely on the safeguards provided by the GDPR (EU-US Data Privacy Framework or standard contractual clauses). Your data is never published.</p>
+  <h2>Cookies and browser storage</h2>
+  <p>This website <b>uses no profiling or analytics cookies</b>, so no cookie banner is needed. It only uses two technical browser storages:</p>
+  <ul>
+    <li>during booking, your request number, so you can resume if you come back from the payment page (it clears when you close the tab);</li>
+    <li>only if you ask, your consent to show the map.</li>
+  </ul>
+  <p>The <b>Google map</b> on the Getting here page loads only after you press "Show the map": from then on Google may set its own cookies and receive your IP address. During payment, Stripe uses technical cookies needed to keep the transaction secure.</p>
+  <p><button type="button" class="btn btn-ghost small consent-reset" data-map-reset data-done="Consent withdrawn">Withdraw consent for the map</button></p>
   <h2>Your rights</h2>
-  <p>You can ask at any time to access, correct or delete your data, restrict its use, or object to its processing (Arts. 15–22 GDPR) by contacting us as above. You can also lodge a complaint with the Italian Data Protection Authority (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+  <p>You can ask at any time to access, correct or delete your data, restrict its use, receive it in a readable format, or object to its processing (Arts. 15–22 GDPR) by contacting us as above: we reply within one month. You can also lodge a complaint with the Italian Data Protection Authority (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
 </div></section>`;
   write(lang, '/privacy', page({
     lang, path: '/privacy', body,

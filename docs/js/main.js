@@ -55,6 +55,15 @@ if (revBox) {
   }).catch(() => {});
 }
 
+// Revoca del consenso alla mappa (pagina privacy)
+document.querySelectorAll('[data-map-reset]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    try { localStorage.removeItem('map-ok'); } catch {}
+    btn.textContent = btn.dataset.done;
+    btn.disabled = true;
+  });
+});
+
 // Mappa Google: si carica solo dopo il consenso (niente cookie di Google prima del clic)
 document.querySelectorAll('[data-map]').forEach((box) => {
   const KEY = 'map-ok';
