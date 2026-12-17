@@ -64,44 +64,46 @@
 <section class="rooms" id="camere">
   <div class="wrap">
     <div class="sec-head">
-      <p class="mono kicker">N° 01 · Le camere</p>
-      <h2>Tre camere, <em>ognuna col suo colore.</em></h2>
-      <p>Tutte con bagno privato e colazione inclusa. Si sceglie in base a quanti siete: da due a quattro ospiti.</p>
+      <h2>Tre camere, <em>tre colori.</em></h2>
+      <p>Tutte con bagno privato e colazione inclusa. Scegliete in base a quanti siete.</p>
     </div>
-    <div class="room-grid">
-      <a class="polaroid tilt-l" href="camera-viola">
-        <span class="tape"></span>
-        <img src="img/camera-viola.jpg" alt="Camera Viola">
-        <div class="cap">
-          <h3>Camera Viola</h3>
-          <p class="mono">Fino a 2 ospiti</p>
-          <ul><li>Bagno privato</li><li>Colazione inclusa</li></ul>
-          <div class="price"><span class="mono">da</span> <span data-price="viola">€ —</span> <span class="mono">/ notte</span></div>
-          <span class="link mono more">Vedi la camera e le date →</span>
+    <div class="room-list">
+      <article class="room-row" style="--rc:#6f3f8c">
+        <a class="room-photo" href="camera-viola" tabindex="-1" aria-hidden="true"><img src="img/camera-viola.jpg" alt=""></a>
+        <div class="room-body">
+          <h3><a href="camera-viola">Camera Viola</a></h3>
+          <p class="room-guests">Per 2 ospiti</p>
+          <p class="room-desc">La camera per due: raccolta, luminosa e tranquilla.</p>
+          <div class="room-foot">
+            <p class="price"><span>da</span> <b data-price="viola">€ —</b> <span>a notte</span></p>
+            <a class="btn btn-terra" href="camera-viola">Vedi date e prezzi</a>
+          </div>
         </div>
-      </a>
-      <a class="polaroid" href="camera-verde">
-        <span class="tape"></span>
-        <img src="img/camera-verde.jpg" alt="Camera Verde">
-        <div class="cap">
-          <h3>Camera Verde</h3>
-          <p class="mono">Fino a 3 ospiti</p>
-          <ul><li>Bagno privato</li><li>Colazione inclusa</li></ul>
-          <div class="price"><span class="mono">da</span> <span data-price="verde">€ —</span> <span class="mono">/ notte</span></div>
-          <span class="link mono more">Vedi la camera e le date →</span>
+      </article>
+      <article class="room-row" style="--rc:#2c7a5e">
+        <a class="room-photo" href="camera-verde" tabindex="-1" aria-hidden="true"><img src="img/camera-verde.jpg" alt=""></a>
+        <div class="room-body">
+          <h3><a href="camera-verde">Camera Verde</a></h3>
+          <p class="room-guests">Per 3 ospiti</p>
+          <p class="room-desc">Spazio per tre, con la campagna tutt'intorno.</p>
+          <div class="room-foot">
+            <p class="price"><span>da</span> <b data-price="verde">€ —</b> <span>a notte</span></p>
+            <a class="btn btn-terra" href="camera-verde">Vedi date e prezzi</a>
+          </div>
         </div>
-      </a>
-      <a class="polaroid tilt-r" href="camera-classica">
-        <span class="tape"></span>
-        <img src="img/camera-classica.jpg" alt="Camera Classica">
-        <div class="cap">
-          <h3>Camera Classica</h3>
-          <p class="mono">Fino a 4 ospiti</p>
-          <ul><li>Bagno privato</li><li>Colazione inclusa</li></ul>
-          <div class="price"><span class="mono">da</span> <span data-price="classica">€ —</span> <span class="mono">/ notte</span></div>
-          <span class="link mono more">Vedi la camera e le date →</span>
+      </article>
+      <article class="room-row" style="--rc:#b0343f">
+        <a class="room-photo" href="camera-classica" tabindex="-1" aria-hidden="true"><img src="img/camera-classica.jpg" alt=""></a>
+        <div class="room-body">
+          <h3><a href="camera-classica">Camera Classica</a></h3>
+          <p class="room-guests">Per fino a 4 ospiti</p>
+          <p class="room-desc">La più grande: per famiglie o due coppie in viaggio insieme.</p>
+          <div class="room-foot">
+            <p class="price"><span>da</span> <b data-price="classica">€ —</b> <span>a notte</span></p>
+            <a class="btn btn-terra" href="camera-classica">Vedi date e prezzi</a>
+          </div>
         </div>
-      </a>
+      </article>
     </div>
     <p class="mono note">Prenotazione diretta sul sito · nessuna commissione · <a class="link" href="condizioni">condizioni</a></p>
   </div>
@@ -174,23 +176,23 @@
 </section>
 
 <section class="guests" id="ospiti">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="mono kicker">N° 05 · Dicono di noi</p>
-      <h2><em><span data-g="rating">4,7</span> su 5</em> con <span data-g="count">188</span> recensioni.</h2>
-      <p>Le recensioni degli ospiti, così come le hanno scritte su Google.</p>
+  <div class="wrap guests-grid">
+    <div class="g-summary">
+      <h2>Cosa dicono gli ospiti</h2>
+      <p class="g-score"><b data-g="rating">4,7</b><span>su 5</span></p>
+      <p class="g-stars" aria-hidden="true">★★★★★</p>
+      <p class="g-count">in <span data-g="count">188</span> recensioni su Google</p>
+      <a class="btn btn-terra" href="#prenota">Controlla le date libere</a>
+      <a class="g-all" id="g-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=B%26B+L%27Amicizia+Via+Cassia+Vecchia+100+Montefiascone">Leggile tutte su Google</a>
     </div>
-    <div class="reviews" id="reviews" hidden></div>
-    <div class="notes" id="reviews-fallback">
-      <div class="note-card"><span class="mono">01</span><h3>La padrona di casa</h3><p>Gentile e disponibile: tanti ospiti scrivono di essersi sentiti a casa.</p></div>
-      <div class="note-card"><span class="mono">02</span><h3>La colazione</h3><p>Varia e abbondante, con i dolci fatti in casa, servita in terrazza.</p></div>
-      <div class="note-card"><span class="mono">03</span><h3>Giardino e piscina</h3><p>Un grande giardino e la piscina con la vista sulla campagna.</p></div>
-      <div class="note-card"><span class="mono">04</span><h3>Pulizia e animali</h3><p>Camere curate e pulite ogni giorno, e i cani sono i benvenuti.</p></div>
-    </div>
-    <p class="after-proof"><a class="btn btn-terra" href="#prenota">Controlla le date libere</a></p>
-    <div class="g-foot">
-      <span class="mono tiny">Recensioni da Google</span>
-      <a class="btn btn-ghost small" id="g-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=B%26B+L%27Amicizia+Via+Cassia+Vecchia+100+Montefiascone">Leggile tutte su Google →</a>
+    <div class="g-list">
+      <div class="reviews" id="reviews" hidden></div>
+      <div class="notes" id="reviews-fallback">
+      <div class="note-card"><h3>La padrona di casa</h3><p>Gentile e disponibile: tanti ospiti scrivono di essersi sentiti a casa.</p></div>
+      <div class="note-card"><h3>La colazione</h3><p>Varia e abbondante, con i dolci fatti in casa, servita in terrazza.</p></div>
+      <div class="note-card"><h3>Giardino e piscina</h3><p>Un grande giardino e la piscina con la vista sulla campagna.</p></div>
+      <div class="note-card"><h3>Pulizia e animali</h3><p>Camere curate e pulite ogni giorno, e i cani sono i benvenuti.</p></div>
+      </div>
     </div>
   </div>
 </section>
