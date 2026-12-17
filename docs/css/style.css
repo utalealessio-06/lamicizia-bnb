@@ -9,7 +9,7 @@
 @font-face{font-family:"Karla";font-weight:700;src:url(../fonts/karla-latin-700-normal.woff2)}
 :root{
   --paper:#f4ecdf; --paper-2:#ebe0cd; --card:#fbf7f0; --ink:#2b2620; --ink-2:#55493d; --mute:#8a7b6a;
-  --terra:#b4532f; --terra-d:#93401f; --olive:#66703f; --lake:#2f6584; --line:#d9cbb4;
+  --terra:#2f6b4f; --terra-d:#1f4d38; --olive:#66703f; --lake:#2f6584; --line:#d9cbb4;
   --serif:"Fraunces",Georgia,serif; --mono:"Courier Prime","Courier New",monospace; --sans:"Karla",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
